@@ -17,12 +17,19 @@
 //     =====`-.____`.___ \_____/___.-`___.-'=====
 //                       `=---='
 //     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 const server = require('./src/app.js');
 const { conn } = require('./src/db.js');
+const loadCountriesToDb = require('./src/loader/apiLoader'); // Importamos el loader
 
 // Syncing all the models at once.
-conn.sync({ force: false }).then(() => {
+// force: false para que no borre los datos cada vez que reinicias
+conn.sync({ force: false }).then(async () => {
+  
+  // Ejecutamos la carga de datos aquí
+  await loadCountriesToDb();
+
   server.listen(3001, () => {
-    console.log('%s listening at 3001'); // eslint-disable-line no-console
+    console.log('%s listening at 3001', server.name); 
   });
 });

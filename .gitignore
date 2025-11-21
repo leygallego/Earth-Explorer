@@ -105,3 +105,24 @@ dist
 
 # package-lock.json
 package-lock.json
+
+# archivos .env
+# Environment variables (add these if not already present)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs (add these if not already present)
+dist/
+build/
+out/
+
+# IDEs and OS (add these if not already present)
+.vscode/        # VS Code workspace settings
+.idea/          # WebStorm/IntelliJ IDEA project files
+.DS_Store       # macOS specific files
+Thumbs.db       # Windows thumbnail cache
+
+

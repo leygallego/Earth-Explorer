@@ -4,7 +4,7 @@ const router = Router();
 
 
 router.get("/", getActivities);
-router.post("/add", addActivities);
+router.post("/", addActivities);
 
 
 module.exports = router;
